@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "grafana": {
+      "command": "docker",
+      "args": [
+        "mcp",
+        "gateway",
+        "run",
+        "--catalog",
+        "mmms-custom-catalog.yaml",
+        "--servers",
+        "grafana"
+      ]
+    }
+  }
+}

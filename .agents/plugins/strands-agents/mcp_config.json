@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "strands-agents": {
+      "command": "docker",
+      "args": [
+        "mcp",
+        "gateway",
+        "run",
+        "--catalog",
+        "mmms-custom-catalog.yaml",
+        "--servers",
+        "strands-agents"
+      ]
+    }
+  }
+}

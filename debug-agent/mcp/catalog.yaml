@@ -1,0 +1,34 @@
+registry:
+  grafana:
+    title: Local Grafana MCP
+    description: Local Grafana MCP server connected to otel-lgtm (Tempo, Loki, Prometheus, Pyroscope) on host.docker.internal:3000.
+    type: server
+    image: grafana-mcp:latest
+    command:
+      - --transport=stdio
+    env:
+      - name: GRAFANA_URL
+        value: http://host.docker.internal:3000
+      - name: GRAFANA_USERNAME
+        value: admin
+      - name: GRAFANA_PASSWORD
+        value: admin
+    metadata:
+      category: observability
+      tags:
+        - grafana
+        - otel
+        - loki
+        - tempo
+        - prometheus
+  strands-agents:
+    title: Strands Agents Docs MCP
+    description: Official Strands Agents documentation and quickstart MCP server (containerized strands-agents-mcp-server).
+    type: server
+    image: strands-agents-mcp:latest
+    metadata:
+      category: ai
+      tags:
+        - strands
+        - agents
+        - mcp

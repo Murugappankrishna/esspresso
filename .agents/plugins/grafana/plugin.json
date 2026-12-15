@@ -1,0 +1,4 @@
+{
+  "name": "grafana",
+  "description": "Workspace Grafana MCP server for querying Tempo traces, Loki logs, and Prometheus metrics from local otel-lgtm."
+}

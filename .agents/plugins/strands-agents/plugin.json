@@ -1,0 +1,4 @@
+{
+  "name": "strands-agents",
+  "description": "Local Docker MCP Toolkit gateway serving the containerized strands-agents-mcp-server (uvx strands-agents-mcp-server) from the local strands-catalog."
+}

@@ -1,0 +1,39 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:esspresso;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  docker:
+    compose:
+      enabled: false
+  sql:
+    init:
+      mode: always
+
+management:
+  tracing:
+    export:
+      otlp:
+        enabled: false
+  logging:
+    export:
+      otlp:
+        enabled: false
+  otlp:
+    metrics:
+      export:
+        enabled: false
+
+esspresso:
+  workflow:
+    acceptance-timeout-seconds: 120
+    completion-timeout-seconds: 120
+    timeout-check-interval-ms: 200
+    max-retry-attempts: 3
+    retry-initial-delay-ms: 10
+    retry-backoff-rate: 1.5
+  websocket:
+    heartbeat-interval-seconds: 30
+  bugs:
+    enabled: false

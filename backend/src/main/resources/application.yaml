@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: esspresso
+  docker:
+    compose:
+      file: ../compose.yaml
+  reactor:
+    context-propagation: auto
+  sql:
+    init:
+      mode: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    resource-attributes:
+      service.name: esspresso
+      service.namespace: coffee-ordering
+      deployment.environment: local
+  otlp:
+    metrics:
+      export:
+        step: 10s
+
+esspresso:
+  workflow:
+    acceptance-timeout-seconds: 120
+    completion-timeout-seconds: 120
+    timeout-check-interval-ms: 1000
+    max-retry-attempts: 3
+    retry-initial-delay-ms: 1000
+    retry-backoff-rate: 2.0
+  default-event:
+    seed-enabled: true
+    event-id: coffee-shop
+    event-name: Coffee Shop
+    store-open: true
+    max-orders-per-attendee: 3
+  websocket:
+    heartbeat-interval-seconds: 30
+  cors:
+    allowed-origins: "*"
+  bugs:
+    enabled: true
+    stale-cache-headers: true
+    toctou-daily-limit: true
+    non-transactional-split: true
+    non-idempotent-retry: true
+    ws-subscribe-race: true
