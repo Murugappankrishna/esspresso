@@ -62,7 +62,7 @@ public class WebConfig {
                 String path = request.getPath().pathWithinApplication().value();
                 if (HttpMethod.GET.equals(request.getMethod())
                         && (path.startsWith("/orders") || path.startsWith("/config/"))) {
-                    exchange.getResponse().getHeaders().setCacheControl("public, max-age=30");
+                    exchange.getResponse().getHeaders().setCacheControl("no-store");
                 }
             }
             return chain.filter(exchange);
