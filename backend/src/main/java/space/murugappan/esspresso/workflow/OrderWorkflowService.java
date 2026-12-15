@@ -134,6 +134,11 @@ public class OrderWorkflowService {
                     Instant workflowTimestamp = stepExecutor.executeStep(orderId, executionArn, "generate-timestamp", Instant::now);
 
                     OrderRecord orderData = stepExecutor.executeStep(orderId, executionArn, "initialize-order", () -> {
+                        Optional<OrderRecord> existingRecord = orderRepository.findById(orderId);
+                        if (existingRecord.isPresent()) {
+                            log.info("Order {} already initialized during previous attempt; reusing existing record", orderId);
+                            return existingRecord.get();
+                        }
                         OrderRecord record = new OrderRecord(
                                 orderId,
                                 request.attendeeId(),
@@ -151,8 +156,13 @@ public class OrderWorkflowService {
                                 workflowTimestamp,
                                 workflowTimestamp
                         );
-                        orderRepository.insert(record);
-                        placedCounter.increment();
+                        try {
+                            orderRepository.insert(record);
+                            placedCounter.increment();
+                        } catch (org.springframework.dao.DuplicateKeyException ex) {
+                            log.info("Duplicate key during order {} insert; fetching existing record", orderId);
+                            return orderRepository.findById(orderId).orElseThrow(() -> ex);
+                        }
                         if (properties.bugs().enabled() && properties.bugs().nonIdempotentRetry()
                                 && (orderInitSequence.incrementAndGet() % 5 == 0
                                 || "cortado".equalsIgnoreCase(request.orderDetails().drinkType()))) {
