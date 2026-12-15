@@ -51,5 +51,5 @@ esspresso:
     stale-cache-headers: true
     toctou-daily-limit: true
     non-transactional-split: true
-    non-idempotent-retry: true
+    non-idempotent-retry: false
     ws-subscribe-race: true

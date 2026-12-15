@@ -134,25 +134,31 @@ public class OrderWorkflowService {
                     Instant workflowTimestamp = stepExecutor.executeStep(orderId, executionArn, "generate-timestamp", Instant::now);
 
                     OrderRecord orderData = stepExecutor.executeStep(orderId, executionArn, "initialize-order", () -> {
-                        OrderRecord record = new OrderRecord(
-                                orderId,
-                                request.attendeeId(),
-                                request.eventId(),
-                                OrderStatus.PENDING,
-                                request.orderDetails(),
-                                executionArn,
-                                null,
-                                null,
-                                null,
-                                new OrderTimestamps(workflowTimestamp, null, null, null, null),
-                                null,
-                                null,
-                                null,
-                                workflowTimestamp,
-                                workflowTimestamp
-                        );
-                        orderRepository.insert(record);
-                        placedCounter.increment();
+                        Optional<OrderRecord> existingRecord = orderRepository.findById(orderId);
+                        OrderRecord record;
+                        if (existingRecord.isPresent()) {
+                            record = existingRecord.get();
+                        } else {
+                            record = new OrderRecord(
+                                    orderId,
+                                    request.attendeeId(),
+                                    request.eventId(),
+                                    OrderStatus.PENDING,
+                                    request.orderDetails(),
+                                    executionArn,
+                                    null,
+                                    null,
+                                    null,
+                                    new OrderTimestamps(workflowTimestamp, null, null, null, null),
+                                    null,
+                                    null,
+                                    null,
+                                    workflowTimestamp,
+                                    workflowTimestamp
+                            );
+                            orderRepository.insert(record);
+                            placedCounter.increment();
+                        }
                         if (properties.bugs().enabled() && properties.bugs().nonIdempotentRetry()
                                 && (orderInitSequence.incrementAndGet() % 5 == 0
                                 || "cortado".equalsIgnoreCase(request.orderDetails().drinkType()))) {
